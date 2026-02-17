@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مخطوطة الأرواح - القصص المنسية</title>
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+    <style>
+        body { margin: 0; background: #000; height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; font-family: 'Amiri', serif; }
+        .viewport { width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; }
+        
+        #book { box-shadow: 0 0 100px rgba(139, 0, 0, 0.3); }
+
+        /* تنسيق ورق قديم */
+        .page { 
+            background: #f4e4bc; 
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            overflow: hidden; 
+        }
+
+        .page-content { 
+            height: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            padding: 40px; 
+            box-sizing: border-box; 
+            position: relative; 
+            border-left: 2px solid rgba(0,0,0,0.15);
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.1);
+        }
+        
+        .page.cover { background: #1a0000; }
+
+        /* تنسيق النص القصصي */
+        .story-text {
+            font-size: 1.3rem;
+            color: #2a1b0a;
+            line-height: 1.8;
+            text-align: justify;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            font-style: italic;
+        }
+
+        h2 { 
+            color: #600; 
+            margin: 0; 
+            font-size: 1.8rem; 
+            text-align: center; 
+            border-bottom: 2px double #8b0000;
+            padding-bottom: 10px;
+        }
+
+        .page-num { 
+            position: absolute; 
+            bottom: 20px; 
+            width: 100%; 
+            left: 0;
+            text-align: center; 
+            color: #8e7d5a; 
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        /* تأثير التآكل على الحواف */
+        .page::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 20px solid transparent;
+            border-image: url('https://www.transparenttextures.com/patterns/black-linen.png') 30 round;
+            pointer-events: none;
+            opacity: 0.2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="viewport">
+    <div id="book">
+        <div class="page cover" data-density="hard">
+            <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; color:#d4af37; text-align:center; padding:20px;">
+                <h1 style="font-size:3.5rem; border: 4px double #d4af37; padding: 20px;">مخطوطة الأرواح</h1>
+                <p style="font-size:1.2rem; margin-top:20px;">لا تقرأ الكلمات بصوتٍ عالٍ</p>
+                <div style="margin-top:50px; opacity:0.5;">📜</div>
+            </div>
+        </div>
+
+        <div id="pages-container"></div>
+    </div>
+</div>
+
+<script>
+    const horrorStories = [
+        { 
+            title: "الظل الثالث", 
+            content: "في عتمة الممرات التي لا تنتهي، كان ظلي يجر خطاه خلفي كعبيدٍ مكبلين بالصمت. كنت أظنه مجرد انعكاس لجسدي، فانيةٌ بفنائه، وباقيةٌ ما بقي الضوء. ولكن، في ليلةٍ غاب فيها القمر، تعثرتُ في خطاي، فسقطتُ أرضاً، لكن ظلي.. واهٍ من ذلك الظل! لم يسقط معي. لقد وقف شامخاً على الجدار، يتأملني بعينين لم أرهما من قبل، ثم بدأ يتمطى ببطء مخيف، متجاوزاً حدود قامتي. رأيته يخرج يده من عتمة الحائط، يداً سوداء كالقطران، باردة كجليد القبور، تحسست عنقي بلطفٍ قاتل. همس في أذني بصوتٍ يشبه حفيف الأشجار اليابسة: 'أنت لست سوى القشرة، وأنا اللب المظلم الذي آن له أن يتحرر'. ومنذ تلك اللحظة، صار هو من يقرر أين نمضي، وأصبحتُ أنا.. ظلاً لظلي، محبوساً في سجنٍ من النور، أراقب العالم من خلف جدار الصمت المرعب." 
+        },
+        { 
+            title: "المنبه الملعون", 
+            content: "عندما دقت عقارب الساعة الثالثة فجراً، انشق سكون الغرفة عن صرخةٍ معدنية غريبة انبعثت من جوف هاتفي المحطم. مددت يدي المرتجفة في الظلام، أبحث عن ملمس الزجاج البارد، لكنني لم أجد سوى خشب المكتب الذي يتأوه تحت وقع اهتزازاتٍ مجهولة. كان الهاتف يقبع في الدرج، أشلاءً مبعثرة، ومع ذلك.. كان يغني لحن الموت. فتحتُ الدرج ببطء، ففاحت منه رائحة عتيقة، رائحة ترابٍ مبلل بدموعٍ منسية. لم يكن هناك هاتف، بل كانت هناك حنجرة بشرية تنبض بالحياة وسط ركام الزجاج، تصرخ باسمي بنبرةٍ أعرفها، نبرة أمي التي غادرت هذا العالم منذ سنين. اقتربتُ لأسمع وصيتها الأخيرة، فإذا بالصوت يتحول إلى ضحكةٍ هستيرية، وبدأت الأصابع الباردة تخرج من شقوق الخشب، تمسك بمعصمي وتشدني نحو الداخل، نحو ذلك الفراغ المظلم الذي لا منبه فيه.. سوى صرخات الندم الأبدي." 
+        },
+        { 
+            title: "خلف النافذة", 
+            content: "في الطابق العاشر، حيث لا تطال الأيدي سوى السحاب، ظهر ذلك الوجه الشاحب ملتصقاً بزجاج نافذتي. لم تكن له ملامح سوى فجوتين من السواد اللامتناهي، وابتسامةٍ جمدت الدماء في عروقي. كان يطرق الزجاج بإيقاعٍ رتيب، طرقةً تلو طرقة، وكأنه يعدّ ثواني عمري المتبقية. حاولت إغلاق الستائر، لكن يدي لم تطاوعني، فبقيت أسيراً لنظرته التي تخترق الروح. ومع كل رفة جفن، كان الوجه يزداد قرباً، حتى صرت أسمع أنفاسه تخترق الزجاج كفحيح الأفاعي. قال لي بلغةٍ لا تفهمها الآذان بل القلوب: 'أتظن أن هذا الجدار الشفاف يحميك؟ أنا لا أطرق لأدخل إليك، بل أنت من يطرق من الداخل لتهرب مني'. وفي تلك اللحظة، تحطم الزجاج بصمتٍ غريب، وشعرت بجسدي ينجذب نحو الهاوية، حيث ينتظرني جيشٌ من الوجوه الشاحبة التي لا تنظر إلا إليّ." 
+        },
+        { 
+            title: "دمية الطفولة", 
+            content: "كانت تجلس فوق الرف، برأسها المائل وعينيها اللتين تسكنهما أرواحٌ هائمة. دميتي الخشبية، رفيقة العزلة في طفولتي، عادت لتؤنس وحشتي في القبو المظلم. لكن أنسها كان سماً زعافاً، فكلما غفوتُ غفوةً قصيرة، استيقظتُ لأجدها قد قطعت مسافةً نحوي. لم تكن تمشي، بل كانت تزحف في صمت الغبار. وفي فجر ليلةٍ عاصفة، شعرت بوزنٍ ثقيل فوق صدري، وبيدين صغيرتين من الخشب تلتفان حول حنجرتي. فتحت عينيّ، فإذا بوجهها الخشبي يلامس وجهي، وصوت خشخشة مفاصلها يملأ أذني. همست لي بكلماتٍ لم يفهمها أحد سواها: 'لقد وهبتني يوماً اسماً، والآن سأهبك عمري، لنتبادل الأجساد حتى يبلى الخشب'. حاولت دفعها، لكنني وجدت أطرافي قد بدأت تتصلب، وصار جلدي خشناً كلحاء الشجر، بينما بدأت هي تضحك بملء فيّ، وتسير بقدماي نحو ضوء الشمس المهتز." 
+        }
+    ];
+
+    let pagesHtml = '';
+    const totalPages = 40; 
+
+    for (let i = 1; i <= totalPages; i++) {
+        const story = horrorStories[(i - 1) % horrorStories.length];
+        pagesHtml += `
+            <div class="page">
+                <div class="page-content">
+                    <h2>${story.title}</h2>
+                    <div class="story-text">${story.content}</div>
+                    <div class="page-num">ـ ${i} ـ</div>
+                </div>
+            </div>`;
+    }
+    document.getElementById('pages-container').outerHTML = pagesHtml;
+
+    window.onload = () => {
+        const pageFlip = new St.PageFlip(document.getElementById('book'), {
+            width: 550, height: 800, size: "stretch", showCover: true,
+            useMouseEvents: true, flippingTime: 1200
+        });
+        pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+    };
+</script>
+</body>
+</html>
